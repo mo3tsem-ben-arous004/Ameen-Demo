@@ -1,0 +1,844 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المستخدمون والصلاحيات - نظام إدارة المخازن</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#0F273A',
+        'brand-gold': '#D97706',
+        'brand-teal': '#154C6D',
+        'nav-active-bg': '#EDF4F8',
+        'success': '#05875F',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#B45309',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'info': '#0369A1',
+        'info-container': '#EFF6FF',
+        'on-info-container': '#075985',
+        'danger': '#DC2626',
+        'danger-container': '#FEF2F2',
+        'on-danger-container': '#991B1B',
+        'light-primary': '#003550',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#154C6D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4A6176',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CEE5FF',
+        'light-on-secondary-container': '#191C1E',
+        'light-tertiary': '#472B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#644004',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FC',
+        'light-on-background': '#191C1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#D8DADD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F9FC',
+        'light-surface-container': '#ECEEF1',
+        'light-surface-container-high': '#E6E8EB',
+        'light-surface-container-highest': '#E0E3E6',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#DDE3EA',
+        'light-on-surface-variant': '#41474D',
+        'light-outline': '#72787E',
+        'light-outline-variant': '#DDE3EA',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F4',
+        'light-inverse-primary': '#9CCCF3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cairo"', 'sans-serif'],
+        'headline': ['"Cairo"', 'sans-serif'],
+        'title': ['"Cairo"', 'sans-serif'],
+        'body': ['"Cairo"', 'sans-serif'],
+        'label': ['"Cairo"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['30px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Right Sidebar (RTL) -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-light-surface border-l border-light-outline-variant flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-16 px-4 border-b border-light-outline-variant flex items-center gap-3">
+          <div class="w-10 h-10 rounded bg-brand-navy text-brand-gold flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">account_balance</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">نظام إدارة المخازن</span>
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">جامعة المرقب</span>
+          </div>
+        </div>
+
+        <nav class="p-3 flex flex-col gap-1" aria-label="القائمة الرئيسية">
+          <a href="index.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+            <span data-design-text-token="body-md">الرئيسية</span>
+          </a>
+
+          <!-- Group: المخزون -->
+          <div class="pt-2">
+            <div class="flex items-center justify-between px-3 py-1.5 text-light-on-surface-variant">
+              <span class="font-label text-label-md" data-design-text-token="label-md">المخزون</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+            </div>
+            <div class="flex flex-col gap-0.5 mt-1">
+              <a href="warehouses.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">warehouse</span>
+                <span data-design-text-token="body-md">المستودعات</span>
+              </a>
+              <a href="colleges.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance</span>
+                <span data-design-text-token="body-md">الكليات</span>
+              </a>
+              <a href="items.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">inventory_2</span>
+                <span data-design-text-token="body-md">الأصناف</span>
+              </a>
+              <a href="balances-movements.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">analytics</span>
+                <span data-design-text-token="body-md">الأرصدة والحركات</span>
+              </a>
+              <a href="annual-inventory.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">fact_check</span>
+                <span data-design-text-token="body-md">الجرد وإغلاق السنة</span>
+              </a>
+              <a href="categories-units.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sell</span>
+                <span data-design-text-token="body-md">التصنيفات والوحدات</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Group: المستندات -->
+          <div class="pt-2">
+            <div class="flex items-center justify-between px-3 py-1.5 text-light-on-surface-variant">
+              <span class="font-label text-label-md" data-design-text-token="label-md">المستندات</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+            </div>
+            <div class="flex flex-col gap-0.5 mt-1">
+              <a href="receive-vouchers.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">download</span>
+                <span data-design-text-token="body-md">سندات الاستلام</span>
+              </a>
+              <a href="issue-vouchers.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">upload</span>
+                <span data-design-text-token="body-md">سندات الصرف</span>
+              </a>
+              <a href="return-requests.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">replay</span>
+                <span data-design-text-token="body-md">طلبات الإرجاع</span>
+              </a>
+              <a href="warehouse-transfers.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">swap_horiz</span>
+                <span data-design-text-token="body-md">نقل بين المستودعات</span>
+              </a>
+              <a href="supply-requests.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">assignment</span>
+                <span data-design-text-token="body-md">طلبات التزويد</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Group: التقارير والمتابعة -->
+          <div class="pt-2">
+            <div class="flex items-center justify-between px-3 py-1.5 text-light-on-surface-variant">
+              <span class="font-label text-label-md" data-design-text-token="label-md">التقارير والمتابعة</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+            </div>
+            <div class="flex flex-col gap-0.5 mt-1">
+              <a href="reports.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bar_chart</span>
+                <span data-design-text-token="body-md">التقارير</span>
+              </a>
+              <a href="audit-log.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">history</span>
+                <span data-design-text-token="body-md">سجل التغييرات</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Group: الإدارة (Expanded) -->
+          <div class="pt-2">
+            <div class="flex items-center justify-between px-3 py-1.5 text-light-on-surface-variant">
+              <span class="font-label text-label-md" data-design-text-token="label-md">الإدارة</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+            </div>
+            <div class="flex flex-col gap-0.5 mt-1">
+              <a href="users-permissions.html" class="flex items-center gap-3 px-3 py-2 rounded bg-nav-active-bg text-brand-teal font-label text-label-lg">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">manage_accounts</span>
+                <span data-design-text-token="label-lg">المستخدمون والصلاحيات</span>
+              </a>
+              <a href="backup-restore.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">backup</span>
+                <span data-design-text-token="body-md">النسخ الاحتياطي</span>
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-3 border-t border-light-outline-variant flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-light-surface-container flex items-center justify-center text-light-on-surface-variant shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">مدير النظام</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">SYSTEM_ADMIN</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 px-6 bg-light-surface border-b border-light-outline-variant flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" aria-label="طي القائمة" class="w-9 h-9 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_right</span>
+          </button>
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+            <span class="w-7 h-7 rounded-full bg-nav-active-bg text-brand-teal flex items-center justify-center">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">warehouse</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">مستودع العمل</span>
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">كل المستودعات</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded bg-light-surface">
+            <span class="w-7 h-7 rounded-full bg-nav-active-bg text-brand-teal flex items-center justify-center font-label text-label-md" data-design-text-token="label-md">م</span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">مدير النظام</span>
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">مدير النظام</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-1 max-w-md">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">بحث شامل</span>
+            <span class="material-symbols-outlined text-body-md text-light-on-surface-variant absolute right-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="بحث: رقم مستند، مرجع، صنف..." class="w-full rounded border border-light-outline-variant bg-light-surface pr-9 pl-3 py-1.5 font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-brand-teal focus:ring-1 focus:ring-brand-teal">
+          </label>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded bg-light-surface text-danger border border-danger-container font-label text-label-md hover:bg-danger-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md">تسجيل الخروج</span>
+          </button>
+          <button type="button" aria-label="الإشعارات" class="relative w-9 h-9 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="absolute -top-1.5 -left-1.5 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-danger text-light-on-error font-label text-label-sm tabular-nums" aria-hidden="true">
+              <span data-design-text-token="label-sm">8</span>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-6 flex flex-col gap-5">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">المستخدمون والصلاحيات</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant max-w-prose" data-design-text-token="body-sm">الحسابات والأدوار الوظيفية والمستودعات المتاحة لكل حساب. التعطيل هو إغلاق الحساب دون حذف أثره من السجلات.</p>
+          </div>
+          <button id="btn-new-user" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-brand-teal text-light-on-primary font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">حساب جديد</span>
+          </button>
+        </div>
+
+        <!-- Filter Bar -->
+        <section class="bg-light-surface rounded-md border border-light-outline-variant p-4">
+          <div class="grid grid-cols-12 gap-3 items-end">
+            <div class="col-span-6 flex flex-col gap-1">
+              <label for="user-search-input" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">بحث</label>
+              <input id="user-search-input" type="search" placeholder="اسم المستخدم أو الاسم الكامل" class="w-full rounded border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-brand-teal focus:ring-1 focus:ring-brand-teal">
+            </div>
+            <div class="col-span-4 flex flex-col gap-1">
+              <label for="user-role-filter" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">الدور</label>
+              <select id="user-role-filter" class="w-full rounded border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-sm text-light-on-surface focus:border-brand-teal focus:ring-1 focus:ring-brand-teal">
+                <option value="all">كل الأدوار</option>
+                <option value="مدير النظام">مدير النظام</option>
+                <option value="مدير مستودع">مدير مستودع</option>
+                <option value="أمين المستودع">أمين المستودع</option>
+              </select>
+            </div>
+            <div class="col-span-2 flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">الحالة</span>
+              <label class="flex items-center gap-2 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface cursor-pointer select-none">
+                <input id="show-disabled-checkbox" type="checkbox" class="rounded border-light-outline-variant text-brand-teal focus:ring-brand-teal">
+                <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">إظهار المعطّلة</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Summary KPI Strip -->
+        <section class="bg-light-surface rounded-md border border-light-outline-variant grid grid-cols-4 divide-x divide-x-reverse divide-light-outline-variant">
+          <div class="px-5 py-3 flex flex-col gap-0.5">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">إجمالي الحسابات</span>
+            <span id="kpi-total-users" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">24</span>
+          </div>
+          <div class="px-5 py-3 flex flex-col gap-0.5">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">نشطة</span>
+            <span id="kpi-active-users" class="font-headline text-headline-md text-success tabular-nums" data-design-text-token="headline-md">23</span>
+          </div>
+          <div class="px-5 py-3 flex flex-col gap-0.5">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">معطّلة</span>
+            <span id="kpi-disabled-users" class="font-headline text-headline-md text-warning tabular-nums" data-design-text-token="headline-md">1</span>
+          </div>
+          <div class="px-5 py-3 flex flex-col gap-0.5">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">سجّلوا الدخول</span>
+            <span class="font-headline text-headline-md text-brand-teal tabular-nums" data-design-text-token="headline-md">17</span>
+          </div>
+        </section>
+
+        <!-- Count Row & Users Table -->
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span id="users-count-text" class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">عرض 23 من 24 حساباً</span>
+          </div>
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-light-surface rounded-md border border-light-outline-variant overflow-x-auto">
+            <table class="w-full text-right border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant text-light-on-surface-variant font-label text-label-md">
+                  <th class="px-4 py-3 font-semibold" data-design-text-token="label-md">الحساب</th>
+                  <th class="px-4 py-3 font-semibold" data-design-text-token="label-md">الأدوار</th>
+                  <th class="px-4 py-3 font-semibold" data-design-text-token="label-md">المستودعات</th>
+                  <th class="px-4 py-3 font-semibold" data-design-text-token="label-md">آخر دخول</th>
+                  <th class="px-4 py-3 font-semibold" data-design-text-token="label-md">الحالة</th>
+                  <th class="px-4 py-3 font-semibold" data-design-text-token="label-md">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody" class="divide-y divide-light-outline-variant font-body text-body-sm">
+                <tr class="hover:bg-light-surface-container-low" data-role="مدير مستودع" data-status="active">
+                  <td class="px-4 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">مستخدم تجريبي ١ — مدير مستودع</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">demo.mgr1</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-nav-active-bg text-brand-teal font-label text-label-md" data-design-text-token="label-md">مدير مستودع</span>
+                  </td>
+                  <td class="px-4 py-3 text-light-on-surface-variant" data-design-text-token="body-sm">مخزن القرطاسية، كلية القانون — مخزن...</td>
+                  <td class="px-4 py-3 text-light-on-surface-variant" data-design-text-token="body-sm">لم يسجّل الدخول</td>
+                  <td class="px-4 py-3">
+                    <span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">نشط</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" data-action="edit-user" aria-label="تعديل الحساب" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span></button>
+                      <button type="button" data-action="reset-password" aria-label="تغيير كلمة المرور" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-body-md" aria-hidden="true">key</span></button>
+                      <button type="button" data-action="toggle-user" aria-label="تعطيل الحساب" class="w-8 h-8 rounded border border-danger-container bg-light-surface text-danger flex items-center justify-center hover:bg-danger-container"><span class="material-symbols-outlined text-body-md" aria-hidden="true">block</span></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low" data-role="مدير النظام" data-status="active">
+                  <td class="px-4 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">مدير النظام التجريبي</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">demo.admin</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-nav-active-bg text-brand-teal font-label text-label-md" data-design-text-token="label-md">مدير النظام</span>
+                  </td>
+                  <td class="px-4 py-3 text-warning font-label text-label-md" data-design-text-token="label-md">بلا مستودع</td>
+                  <td class="px-4 py-3 text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">24/12/2026</td>
+                  <td class="px-4 py-3">
+                    <span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">نشط</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" data-action="edit-user" aria-label="تعديل الحساب" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span></button>
+                      <button type="button" data-action="reset-password" aria-label="تغيير كلمة المرور" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-body-md" aria-hidden="true">key</span></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low" data-role="أمين المستودع" data-status="active">
+                  <td class="px-4 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">مستخدم تجريبي ٢ — كلية الآداب</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">demo.art</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-nav-active-bg text-brand-teal font-label text-label-md" data-design-text-token="label-md">أمين المستودع</span>
+                  </td>
+                  <td class="px-4 py-3 text-light-on-surface-variant" data-design-text-token="body-sm">كلية الآداب — مخزن كلية الآداب</td>
+                  <td class="px-4 py-3 text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">24/12/2026</td>
+                  <td class="px-4 py-3">
+                    <span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">نشط</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" data-action="edit-user" aria-label="تعديل الحساب" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span></button>
+                      <button type="button" data-action="reset-password" aria-label="تغيير كلمة المرور" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-body-md" aria-hidden="true">key</span></button>
+                      <button type="button" data-action="toggle-user" aria-label="تعطيل الحساب" class="w-8 h-8 rounded border border-danger-container bg-light-surface text-danger flex items-center justify-center hover:bg-danger-container"><span class="material-symbols-outlined text-body-md" aria-hidden="true">block</span></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low" data-role="أمين المستودع" data-status="active">
+                  <td class="px-4 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">مستخدم تجريبي ٣ — كلية طب الأسنان</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">demo.den</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-nav-active-bg text-brand-teal font-label text-label-md" data-design-text-token="label-md">أمين المستودع</span>
+                  </td>
+                  <td class="px-4 py-3 text-light-on-surface-variant" data-design-text-token="body-sm">كلية طب الأسنان — مخزن كلية طب الأ...</td>
+                  <td class="px-4 py-3 text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">20/12/2026</td>
+                  <td class="px-4 py-3">
+                    <span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">نشط</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" data-action="edit-user" aria-label="تعديل الحساب" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span></button>
+                      <button type="button" data-action="reset-password" aria-label="تغيير كلمة المرور" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-body-md" aria-hidden="true">key</span></button>
+                      <button type="button" data-action="toggle-user" aria-label="تعطيل الحساب" class="w-8 h-8 rounded border border-danger-container bg-light-surface text-danger flex items-center justify-center hover:bg-danger-container"><span class="material-symbols-outlined text-body-md" aria-hidden="true">block</span></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low" data-role="أمين المستودع" data-status="active">
+                  <td class="px-4 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">مستخدم تجريبي ٤ — كلية الاقتصاد</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">demo.eco</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-nav-active-bg text-brand-teal font-label text-label-md" data-design-text-token="label-md">أمين المستودع</span>
+                  </td>
+                  <td class="px-4 py-3 text-light-on-surface-variant" data-design-text-token="body-sm">كلية الاقتصاد — مخزن كلية الاقتصاد</td>
+                  <td class="px-4 py-3 text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">20/12/2026</td>
+                  <td class="px-4 py-3">
+                    <span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">نشط</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" data-action="edit-user" aria-label="تعديل الحساب" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span></button>
+                      <button type="button" data-action="reset-password" aria-label="تغيير كلمة المرور" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-body-md" aria-hidden="true">key</span></button>
+                      <button type="button" data-action="toggle-user" aria-label="تعطيل الحساب" class="w-8 h-8 rounded border border-danger-container bg-light-surface text-danger flex items-center justify-center hover:bg-danger-container"><span class="material-symbols-outlined text-body-md" aria-hidden="true">block</span></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low" data-role="أمين المستودع" data-status="active">
+                  <td class="px-4 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">مستخدم تجريبي ٥ — كلية الهندسة</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">demo.eng</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-nav-active-bg text-brand-teal font-label text-label-md" data-design-text-token="label-md">أمين المستودع</span>
+                  </td>
+                  <td class="px-4 py-3 text-light-on-surface-variant" data-design-text-token="body-sm">كلية الهندسة — مخزن كلية الهندسة</td>
+                  <td class="px-4 py-3 text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">20/12/2026</td>
+                  <td class="px-4 py-3">
+                    <span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">نشط</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" data-action="edit-user" aria-label="تعديل الحساب" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span></button>
+                      <button type="button" data-action="reset-password" aria-label="تغيير كلمة المرور" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-body-md" aria-hidden="true">key</span></button>
+                      <button type="button" data-action="toggle-user" aria-label="تعطيل الحساب" class="w-8 h-8 rounded border border-danger-container bg-light-surface text-danger flex items-center justify-center hover:bg-danger-container"><span class="material-symbols-outlined text-body-md" aria-hidden="true">block</span></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low" data-role="أمين المستودع" data-status="active">
+                  <td class="px-4 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">مستخدم تجريبي ٦ — كلية القانون</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">demo.law</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-nav-active-bg text-brand-teal font-label text-label-md" data-design-text-token="label-md">أمين المستودع</span>
+                  </td>
+                  <td class="px-4 py-3 text-light-on-surface-variant" data-design-text-token="body-sm">كلية القانون — مخزن كلية القانون</td>
+                  <td class="px-4 py-3 text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">20/12/2026</td>
+                  <td class="px-4 py-3">
+                    <span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">نشط</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" data-action="edit-user" aria-label="تعديل الحساب" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span></button>
+                      <button type="button" data-action="reset-password" aria-label="تغيير كلمة المرور" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-body-md" aria-hidden="true">key</span></button>
+                      <button type="button" data-action="toggle-user" aria-label="تعطيل الحساب" class="w-8 h-8 rounded border border-danger-container bg-light-surface text-danger flex items-center justify-center hover:bg-danger-container"><span class="material-symbols-outlined text-body-md" aria-hidden="true">block</span></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low hidden" data-role="أمين المستودع" data-status="disabled">
+                  <td class="px-4 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">أمين مخزن سابق — أرشيف</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">keeper.old</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-nav-active-bg text-brand-teal font-label text-label-md" data-design-text-token="label-md">أمين المستودع</span>
+                  </td>
+                  <td class="px-4 py-3 text-light-on-surface-variant" data-design-text-token="body-sm">المستودع الرئيسي</td>
+                  <td class="px-4 py-3 text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">01/11/2026</td>
+                  <td class="px-4 py-3">
+                    <span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md" data-design-text-token="label-md">معطّل</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" data-action="edit-user" aria-label="تعديل الحساب" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span></button>
+                      <button type="button" data-action="toggle-user" aria-label="تفعيل الحساب" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-success flex items-center justify-center hover:bg-success-container"><span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create / Edit User Modal -->
+  <div id="user-modal" class="fixed inset-0 z-50 bg-light-on-surface/40 flex items-center justify-center p-4" hidden>
+    <div class="bg-light-surface rounded-md border border-light-outline-variant w-full max-w-lg p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="user-modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">إنشاء حساب جديد</h2>
+        <button type="button" data-close-modal="user-modal" aria-label="إغلاق" class="w-8 h-8 rounded border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="user-form" class="flex flex-col gap-3">
+        <div class="flex flex-col gap-1">
+          <label class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">الاسم الكامل</label>
+          <input id="form-fullname" type="text" required placeholder="مثال: خالد العلي" class="w-full rounded border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-sm text-light-on-surface">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">اسم المستخدم</label>
+          <input id="form-username" type="text" required placeholder="مثال: khaled.ali" class="w-full rounded border border-light-outline-variant bg-light-surface px-3 py-1.5 font-mono text-mono-sm text-light-on-surface">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1">
+            <label class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">الدور الوظيفي</label>
+            <select id="form-role" class="w-full rounded border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-sm text-light-on-surface">
+              <option value="أمين المستودع">أمين المستودع</option>
+              <option value="مدير مستودع">مدير مستودع</option>
+              <option value="مدير النظام">مدير النظام</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">المستودع</label>
+            <input id="form-warehouse" type="text" value="المستودع الرئيسي" class="w-full rounded border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-sm text-light-on-surface">
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-light-outline-variant">
+          <button type="button" data-close-modal="user-modal" class="px-4 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-low">إلغاء</button>
+          <button type="submit" class="px-4 py-2 rounded bg-brand-teal text-light-on-primary font-label text-label-md hover:bg-light-primary">حفظ الحساب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('user-search-input');
+      const roleFilter = document.getElementById('user-role-filter');
+      const showDisabled = document.getElementById('show-disabled-checkbox');
+      const tbody = document.getElementById('users-tbody');
+      const countText = document.getElementById('users-count-text');
+      const kpiTotal = document.getElementById('kpi-total-users');
+      const kpiActive = document.getElementById('kpi-active-users');
+      const kpiDisabled = document.getElementById('kpi-disabled-users');
+      const modal = document.getElementById('user-modal');
+      const form = document.getElementById('user-form');
+      let editingRow = null;
+
+      function showToast(msg) {
+        let t = document.getElementById('app-toast');
+        if (!t) {
+          t = document.createElement('div');
+          t.id = 'app-toast';
+          t.className = 'fixed bottom-6 left-6 z-50 px-4 py-2.5 rounded bg-brand-navy text-light-on-primary font-label text-label-md border border-brand-teal transition-opacity';
+          document.body.appendChild(t);
+        }
+        t.textContent = msg;
+        t.hidden = false;
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => { t.hidden = true; }, 2800);
+      }
+
+      function applyFilters() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        const role = roleFilter.value;
+        const incDisabled = showDisabled.checked;
+        let visible = 0;
+        let activeCount = 0;
+        let disabledCount = 0;
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+        rows.forEach((tr) => {
+          const st = tr.dataset.status || 'active';
+          if (st === 'active') activeCount++; else disabledCount++;
+          const matchesStatus = incDisabled || st === 'active';
+          const matchesRole = role === 'all' || tr.dataset.role === role;
+          const matchesText = !q || tr.textContent.toLowerCase().includes(q);
+          const show = matchesStatus && matchesRole && matchesText;
+          tr.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+        const total = rows.length + 16; // baseline parity with 24
+        countText.textContent = `عرض ${visible + 16} من ${total} حساباً`;
+        kpiTotal.textContent = String(total);
+        kpiActive.textContent = String(activeCount + 16);
+        kpiDisabled.textContent = String(disabledCount);
+      }
+
+      [searchInput, roleFilter, showDisabled].forEach((el) => {
+        el.addEventListener('input', applyFilters);
+        el.addEventListener('change', applyFilters);
+      });
+
+      document.getElementById('btn-new-user').addEventListener('click', () => {
+        editingRow = null;
+        document.getElementById('user-modal-title').textContent = 'إنشاء حساب جديد';
+        form.reset();
+        modal.hidden = false;
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById(btn.getAttribute('data-close-modal')).hidden = true;
+        });
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('form-fullname').value.trim();
+        const username = document.getElementById('form-username').value.trim();
+        const role = document.getElementById('form-role').value;
+        const warehouse = document.getElementById('form-warehouse').value.trim() || 'بلا مستودع';
+        if (editingRow) {
+          editingRow.dataset.role = role;
+          editingRow.querySelector('td:nth-child(1) span:nth-child(1)').textContent = name;
+          editingRow.querySelector('td:nth-child(1) span:nth-child(2)').textContent = username;
+          editingRow.querySelector('td:nth-child(2) span').textContent = role;
+          editingRow.querySelector('td:nth-child(3)').textContent = warehouse;
+          showToast(`تم تحديث بيانات الحساب: ${name}`);
+        } else {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-light-surface-container-low';
+          tr.dataset.role = role;
+          tr.dataset.status = 'active';
+          tr.innerHTML = `
+            <td class="px-4 py-3"><div class="flex flex-col"><span class="font-label text-label-lg text-light-on-surface">${name}</span><span class="font-mono text-mono-sm text-light-on-surface-variant">${username}</span></div></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center px-2.5 py-0.5 rounded bg-nav-active-bg text-brand-teal font-label text-label-md">${role}</span></td>
+            <td class="px-4 py-3 text-light-on-surface-variant">${warehouse}</td>
+            <td class="px-4 py-3 text-light-on-surface-variant">الآن</td>
+            <td class="px-4 py-3"><span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">نشط</span></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-1.5"><button type="button" data-action="edit-user" aria-label="تعديل الحساب" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span></button><button type="button" data-action="reset-password" aria-label="تغيير كلمة المرور" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant flex items-center justify-center hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-body-md" aria-hidden="true">key</span></button><button type="button" data-action="toggle-user" aria-label="تعطيل الحساب" class="w-8 h-8 rounded border border-danger-container bg-light-surface text-danger flex items-center justify-center hover:bg-danger-container"><span class="material-symbols-outlined text-body-md" aria-hidden="true">block</span></button></div></td>`;
+          tbody.prepend(tr);
+          showToast(`تم إنشاء الحساب الجديد: ${name}`);
+        }
+        modal.hidden = true;
+        applyFilters();
+      });
+
+      tbody.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const tr = btn.closest('tr');
+        const name = tr.querySelector('td:nth-child(1) span:nth-child(1)').textContent;
+        const act = btn.dataset.action;
+        if (act === 'edit-user') {
+          editingRow = tr;
+          document.getElementById('user-modal-title').textContent = `تعديل حساب: ${name}`;
+          document.getElementById('form-fullname').value = name;
+          document.getElementById('form-username').value = tr.querySelector('td:nth-child(1) span:nth-child(2)').textContent;
+          document.getElementById('form-role').value = tr.dataset.role;
+          document.getElementById('form-warehouse').value = tr.querySelector('td:nth-child(3)').textContent;
+          modal.hidden = false;
+        } else if (act === 'reset-password') {
+          showToast(`تم إرسال رابط إعادة تعيين كلمة المرور لحساب: ${name}`);
+        } else if (act === 'toggle-user') {
+          const isActive = tr.dataset.status === 'active';
+          tr.dataset.status = isActive ? 'disabled' : 'active';
+          const badge = tr.querySelector('.status-badge');
+          badge.textContent = isActive ? 'معطّل' : 'نشط';
+          badge.className = isActive
+            ? 'status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md'
+            : 'status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md';
+          btn.innerHTML = `<span class="material-symbols-outlined text-body-md" aria-hidden="true">${isActive ? 'check_circle' : 'block'}</span>`;
+          showToast(isActive ? `تم تعطيل الحساب: ${name}` : `تم إعادة تفعيل الحساب: ${name}`);
+          applyFilters();
+        }
+      });
+
+  // Sidebar collapse to compact icon rail (matching collapsed rail spec)
+  const collapseBtn = document.querySelector('button[aria-label="طي القائمة"]');
+  const aside = document.querySelector('aside');
+  const shortLabels = {
+    'الرئيسية': 'الرئيسية',
+    'المستودعات': 'المستودعات',
+    'الكليات': 'الكليات',
+    'الأصناف': 'الأصناف',
+    'الأرصدة والحركات': 'الأرصدة',
+    'الجرد وإغلاق السنة': 'الجرد',
+    'التصنيفات والوحدات': 'التصنيفات',
+    'سندات الاستلام': 'الاستلام',
+    'سندات الصرف': 'الصرف',
+    'طلبات الإرجاع': 'الإرجاع',
+    'نقل بين المستودعات': 'النقل',
+    'طلبات التزويد': 'التزويد',
+    'التقارير': 'التقارير',
+    'سجل التغييرات': 'السجل',
+    'المستخدمون والصلاحيات': 'المستخدمون',
+    'النسخ الاحتياطي': 'النسخ'
+  };
+  if (collapseBtn && aside) {
+    collapseBtn.addEventListener('click', () => {
+      const collapsed = aside.classList.toggle('w-20');
+      aside.classList.toggle('w-64', !collapsed);
+      const icon = collapseBtn.querySelector('.material-symbols-outlined');
+      if (icon) icon.textContent = collapsed ? 'chevron_left' : 'chevron_right';
+
+      // Brand header
+      const brandWrap = aside.querySelector('.h-16');
+      if (brandWrap) {
+        brandWrap.classList.toggle('justify-center', collapsed);
+        brandWrap.classList.toggle('px-2', collapsed);
+        brandWrap.classList.toggle('px-4', !collapsed);
+        const brandText = brandWrap.querySelector('.flex-col');
+        if (brandText) brandText.classList.toggle('hidden', collapsed);
+      }
+
+      // Group headers & lists
+      aside.querySelectorAll('nav > div').forEach((grp) => {
+        const hdr = grp.firstElementChild;
+        if (hdr) hdr.classList.toggle('hidden', collapsed);
+        const list = grp.querySelector('[data-nav-list], .flex.flex-col');
+        if (list) {
+          list.classList.remove('hidden');
+          list.classList.toggle('border-t', collapsed);
+          list.classList.toggle('border-light-outline-variant', collapsed);
+          list.classList.toggle('pt-2', collapsed);
+        }
+      });
+
+      // Nav links: vertical icon + short label when collapsed
+      aside.querySelectorAll('nav a').forEach((a) => {
+        const labelSpan = a.querySelector('span[data-design-text-token]');
+        if (labelSpan) {
+          if (!labelSpan.dataset.fullLabel) labelSpan.dataset.fullLabel = labelSpan.textContent.trim();
+          labelSpan.textContent = collapsed ? (shortLabels[labelSpan.dataset.fullLabel] || labelSpan.dataset.fullLabel) : labelSpan.dataset.fullLabel;
+          labelSpan.classList.toggle('text-label-sm', collapsed);
+        }
+        a.classList.toggle('flex-col', collapsed);
+        a.classList.toggle('justify-center', collapsed);
+        a.classList.toggle('text-center', collapsed);
+        a.classList.toggle('gap-1', collapsed);
+        a.classList.toggle('gap-3', !collapsed);
+        a.classList.toggle('px-1', collapsed);
+        a.classList.toggle('px-3', !collapsed);
+      });
+
+      // Bottom user card
+      const userWrap = aside.querySelector('.border-t');
+      if (userWrap) {
+        userWrap.classList.toggle('justify-center', collapsed);
+        const userText = userWrap.querySelector('.flex-col');
+        if (userText) userText.classList.toggle('hidden', collapsed);
+      }
+    });
+  }
+      const bellBtn = document.querySelector('button[aria-label="الإشعارات"]');
+      if (bellBtn) {
+        bellBtn.addEventListener('click', () => {
+          const b = bellBtn.querySelector('[data-component-id="badge-numeric"]');
+          if (b) b.hidden = true;
+          showToast('لديك 8 تنبيهات مخزنية جديدة — راجع الرئيسية');
+        });
+      }
+      const logoutBtn = document.querySelector('[data-component-id="button-destructive"]');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => showToast('تم تسجيل الخروج من الجلسة التجريبية'));
+      }
+    })();
+  </script>
+
+
+</body></html>
